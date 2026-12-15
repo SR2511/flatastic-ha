@@ -47,7 +47,8 @@ re-authentication, copy `x-client-version` from the same web request and enter i
 
 ## Entities
 
-One device per flat. With flatmates Alex and Sam and a chore "Staubsaugen", you get:
+One device per flat. The examples in this README use made-up flatmates **Alex** and **Sam** and a
+chore **"Staubsaugen"**; your entity names follow your own flat. For that example you get:
 
 | Entity | What it is | Default |
 |---|---|---|
@@ -161,6 +162,9 @@ the exact IDs passed by Home Assistant, individually.
 
 Flatastic already sends its own scheduled reminders, so Home Assistant shouldn't duplicate them.
 Use it for the things the app can't do.
+
+The entity IDs, names and persons below (`sensor.wg_kuche_putzen`, Alex, Sam, `person.sam`)
+are examples. Replace them with the ones from your own flat.
 
 **Remind someone when they get home and a chore is 2+ days overdue** (needs the person mapping):
 

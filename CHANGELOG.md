@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0
+## 1.0.0
 
 First release of this fork. Requires Home Assistant 2025.8.0 or later.
 
