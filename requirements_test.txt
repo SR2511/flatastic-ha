@@ -1,0 +1,6 @@
+# Default local test environment. CI pins the harness in its Core matrix.
+pytest-homeassistant-custom-component==0.13.269; python_version < "3.14"
+pytest-homeassistant-custom-component==0.13.375; python_version >= "3.14"
+# Core 2025.8.0 bundles aiodns 3.5.0, which uses the pycares 4 API.
+pycares==4.9.0; python_version < "3.14"
+ruff==0.17.2

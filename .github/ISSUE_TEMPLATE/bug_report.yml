@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in the Flatastic integration does not work
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.2"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: >-
+        Settings → Devices & services → Flatastic → ⋮ → Download diagnostics. The file contains
+        only feed health and field types, no names, amounts or API key.
+      render: json
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log excerpt
+      description: Lines from `custom_components.flatastic`. Remove anything personal first.
+      render: text

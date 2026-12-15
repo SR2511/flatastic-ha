@@ -1,0 +1,144 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Flatastic",
+        "description": "Flatastic has no public API. Sign in to the Flatastic web app, open your browser's developer tools (Network tab) and copy the value of the `x-api-key` header from any request. Everything Home Assistant does is done as this account.",
+        "data": { "api_key": "API key" },
+        "data_description": { "api_key": "The x-api-key header of the Flatastic web app." }
+      },
+      "reauth_confirm": {
+        "title": "Flatastic API key expired",
+        "description": "Flatastic rejected the API key. Copy a new one from the web app.",
+        "data": { "api_key": "API key" },
+        "data_description": { "api_key": "The x-api-key header of the Flatastic web app." }
+      },
+      "client_version": {
+        "title": "Update the Flatastic client version",
+        "description": "Flatastic rejected the client version. From the web app's Network tab, copy the `x-client-version` request header and enter it here.",
+        "data": { "client_version": "Client version" }
+      }
+    },
+    "error": {
+      "invalid_auth": "Flatastic rejected the API key.",
+      "cannot_connect": "Could not reach Flatastic.",
+      "client_rejected": "Flatastic rejected this client version. Check the header value and try again.",
+      "invalid_client_version": "Enter the version from the x-client-version request header.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This flat is already set up.",
+      "reauth_successful": "API key updated.",
+      "wrong_flat": "This API key belongs to a different flat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Flatastic options",
+        "data": {
+          "scan_interval": "Polling interval for chores and shopping list",
+          "cash_interval": "Polling interval for expenses",
+          "remind_cooldown": "Reminder cooldown per chore",
+          "client_version": "Client version header"
+        },
+        "data_description": {
+          "scan_interval": "The rate limits are unknown. Keep this interval at 3 minutes or more.",
+          "cash_interval": "Expenses and balances change rarely and are polled separately.",
+          "remind_cooldown": "Applies to reminders sent by this integration from dashboards and automations. Use 0 to turn it off.",
+          "client_version": "Sent as x-client-version. Only change it if Home Assistant raises a repair saying Flatastic rejects the client."
+        }
+      },
+      "persons": {
+        "title": "Flatmates and people",
+        "description": "Choose a Home Assistant person for each Flatastic flatmate you want to link. The flatmate sensor shows `person_entity` and `home`, and `completed_by` accepts the linked person.\n\n{roster}"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "chore": {
+        "state": {
+          "overdue": "Overdue",
+          "upcoming": "Upcoming",
+          "if_needed": "If needed",
+          "unscheduled": "Unscheduled"
+        }
+      },
+      "points": { "name": "{flatmate} points" },
+      "balance": { "name": "{flatmate} balance" },
+      "settlement": { "name": "Settlement" }
+    },
+    "todo": {
+      "shopping_list": { "name": "Shopping list" },
+      "flatmate_chores": { "name": "{flatmate} chores" }
+    },
+    "event": {
+      "chore_completed": {
+        "name": "Chore completed",
+        "state_attributes": {
+          "event_type": { "state": { "completed": "Completed" } }
+        }
+      }
+    },
+    "calendar": {
+      "chore_schedule": { "name": "Chore schedule" }
+    },
+    "notify": {
+      "wg_board": { "name": "WG board" }
+    }
+  },
+  "services": {
+    "complete_chore": {
+      "name": "Complete chore",
+      "description": "Marks a chore done in Flatastic and requests credit for the chosen flatmate.",
+      "fields": {
+        "entity_id": { "name": "Chores", "description": "Select the chore sensors." },
+        "completed_by": {
+          "name": "Completed by",
+          "description": "Who did it: first name, Flatastic user ID, flatmate sensor or mapped person. Default: the flatmate the chore is assigned to."
+        },
+        "chore_id": {
+          "name": "Chore ID",
+          "description": "Flatastic ID that matches one registered chore sensor."
+        }
+      }
+    },
+    "remind_chore": {
+      "name": "Remind",
+      "description": "Sends Flatastic's own reminder push to the flatmate the chore is assigned to.",
+      "fields": {
+        "entity_id": { "name": "Chores", "description": "Select the chore sensors." },
+        "chore_id": {
+          "name": "Chore ID",
+          "description": "Flatastic ID that matches one registered chore sensor."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": { "message": "No Flatastic flat is loaded." },
+    "not_a_chore": { "message": "{entity_id} is not a Flatastic chore." },
+    "chore_not_found": { "message": "Chore {chore} not found." },
+    "unknown_flatmate": { "message": "Unknown flatmate: {flatmate}." },
+    "ambiguous_flatmate": { "message": "{flatmate} matches more than one flatmate. Use a Flatastic user ID or flatmate sensor." },
+    "ambiguous_chore": { "message": "Chore {chore} matches more than one flat. Use its chore sensor." },
+    "chore_target_required": { "message": "Select a chore sensor or provide a chore ID." },
+    "flat_unavailable": { "message": "Flatastic could not confirm the current flat. Wait for a successful refresh before sending the action." },
+    "chore_changed": { "message": "The chore changed in Flatastic. Check the current assignment and completion status before trying again." },
+    "completion_already_attempted": { "message": "A completion was already attempted for this chore state. Check Flatastic before trying again." },
+    "complete_failed": { "message": "Could not complete the chore: {error}" },
+    "remind_failed": { "message": "Could not send the reminder: {error}" },
+    "remind_cooldown": { "message": "{chore} was reminded recently. Try again in {minutes} min." },
+    "shout_failed": { "message": "Could not post on the WG board: {error}" },
+    "shopping_failed": { "message": "Could not change the shopping list: {error}" },
+    "item_gone": { "message": "This item no longer exists." },
+    "item_not_editable": { "message": "Flatastic items cannot be renamed or changed from Home Assistant, only ticked or deleted." }
+  },
+  "issues": {
+    "client_rejected": {
+      "title": "Flatastic rejects the client",
+      "description": "Flatastic refused requests for {title} because of the client version ({version}). The web app has probably been updated. Copy the current `x-client-version` header from the web app's network requests into the integration options, or update this integration."
+    }
+  }
+}
