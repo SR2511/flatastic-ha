@@ -13,6 +13,9 @@ Flatastic delivers chore reminders to the assigned flatmate and shows board post
 > **Unofficial.** Flatastic has no public API. This integration uses the endpoints of the
 > Flatastic web app. Changes to those endpoints can disrupt this independent integration.
 > Every action runs **as the account whose API key you enter**.
+>
+> This project is not affiliated with, endorsed by or supported by Flatastic. Please don't contact
+> Flatastic support about this integration; open an issue here instead.
 
 UI and messages are in English and German.
 
@@ -228,24 +231,6 @@ triggers:
     offset: "-04:00:00"
 ```
 
-## Release verification
-
-Flatastic's API is unofficial. Local tests use simulated responses to check what the integration
-sends and how it responds. Before publishing, verify these operations in a disposable flat or
-with the agreement of everyone affected.
-
-| Operation | Live behavior to confirm |
-|---|---|
-| Remind a chore | Flatastic delivers the reminder to the assignee |
-| Complete a chore | Flatastic advances its own rotation and credits the correct account for both assignee and explicitly attributed completions |
-| Post a shout | The message appears once on the shared board |
-| Add, tick, untick and delete shopping items | The amount appears when creating items, status changes take effect, and deletion affects only the selected items |
-
-Confirm the live behavior and pass tag validation before publishing a GitHub release. The tag
-workflow verifies the version against the manifest. Home Assistant 2025.8.0
-and 2026.10.4 use pinned pytest harnesses in CI. The current stable release, 2026.12.2, runs a
-separate setup and unload smoke test because the newest published pytest harness pins 2026.10.4.
-
 ## Troubleshooting
 
 - **Repair "Flatastic rejects the client"**: Flatastic refused the `x-client-version` header.
@@ -272,6 +257,11 @@ Assistant. Salden und Ausgleichszahlungen kannst du bei Bedarf als Entitäten ak
 Du kannst Aufgaben abhaken, Erinnerungen senden und auf die WG-Pinnwand schreiben.
 Oberfläche und Meldungen gibt es auf Deutsch. Erinnerungen und Pinnwand-Einträge laufen über
 Flatastic.
+
+## Contributing
+
+Bug reports and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Please report
+security problems privately as described in [SECURITY.md](SECURITY.md).
 
 ## Credits
 
