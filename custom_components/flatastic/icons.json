@@ -1,0 +1,30 @@
+{
+  "entity": {
+    "sensor": {
+      "points": { "default": "mdi:star-circle" },
+      "balance": { "default": "mdi:cash" },
+      "settlement": { "default": "mdi:swap-horizontal" },
+      "chore": {
+        "default": "mdi:clipboard-check",
+        "state": {
+          "overdue": "mdi:clipboard-alert",
+          "upcoming": "mdi:clipboard-clock",
+          "if_needed": "mdi:clipboard-outline"
+        }
+      }
+    },
+    "event": {
+      "chore_completed": { "default": "mdi:check-decagram" }
+    },
+    "calendar": {
+      "chore_schedule": { "default": "mdi:calendar-check" }
+    },
+    "notify": {
+      "wg_board": { "default": "mdi:bullhorn" }
+    }
+  },
+  "services": {
+    "complete_chore": { "service": "mdi:check-circle-outline" },
+    "remind_chore": { "service": "mdi:bell-ring-outline" }
+  }
+}

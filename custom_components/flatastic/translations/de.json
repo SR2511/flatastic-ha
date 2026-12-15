@@ -1,0 +1,144 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Flatastic verbinden",
+        "description": "Flatastic hat keine öffentliche API. Melde dich in der Flatastic-Web-App an, öffne die Entwicklertools des Browsers (Tab Netzwerk) und kopiere den Wert des Headers `x-api-key` aus einer beliebigen Anfrage. Alles, was Home Assistant tut, geschieht mit diesem Konto.",
+        "data": { "api_key": "API-Schlüssel" },
+        "data_description": { "api_key": "Der Header x-api-key der Flatastic-Web-App." }
+      },
+      "reauth_confirm": {
+        "title": "Flatastic-API-Schlüssel abgelaufen",
+        "description": "Flatastic hat den API-Schlüssel abgelehnt. Kopiere einen neuen aus der Web-App.",
+        "data": { "api_key": "API-Schlüssel" },
+        "data_description": { "api_key": "Der Header x-api-key der Flatastic-Web-App." }
+      },
+      "client_version": {
+        "title": "Flatastic-Client-Version aktualisieren",
+        "description": "Flatastic hat die Client-Version abgelehnt. Kopiere in der Web-App im Tab Netzwerk den Anfrage-Header `x-client-version` und gib ihn hier ein.",
+        "data": { "client_version": "Client-Version" }
+      }
+    },
+    "error": {
+      "invalid_auth": "Flatastic hat den API-Schlüssel abgelehnt.",
+      "cannot_connect": "Flatastic ist nicht erreichbar.",
+      "client_rejected": "Flatastic hat diese Client-Version abgelehnt. Prüfe den Header-Wert und versuche es erneut.",
+      "invalid_client_version": "Gib die Version aus dem Anfrage-Header x-client-version ein.",
+      "unknown": "Unerwarteter Fehler, siehe Log."
+    },
+    "abort": {
+      "already_configured": "Diese WG ist bereits eingerichtet.",
+      "reauth_successful": "API-Schlüssel aktualisiert.",
+      "wrong_flat": "Dieser API-Schlüssel gehört zu einer anderen WG."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Flatastic-Optionen",
+        "data": {
+          "scan_interval": "Abfrageintervall für Aufgaben und Einkaufsliste",
+          "cash_interval": "Abfrageintervall für Ausgaben",
+          "remind_cooldown": "Sperrzeit für Erinnerungen pro Aufgabe",
+          "client_version": "Client-Version-Header"
+        },
+        "data_description": {
+          "scan_interval": "Die Ratenlimits von Flatastic sind unbekannt. Wähle ein Intervall von mindestens 3 Minuten.",
+          "cash_interval": "Ausgaben und Salden ändern sich selten und werden getrennt abgefragt.",
+          "remind_cooldown": "Gilt für Erinnerungen dieser Integration aus Dashboards und Automationen. 0 schaltet die Sperre ab.",
+          "client_version": "Wird als x-client-version gesendet. Nur ändern, wenn Home Assistant eine Reparatur meldet, dass Flatastic den Client ablehnt."
+        }
+      },
+      "persons": {
+        "title": "Mitbewohner und Personen",
+        "description": "Wähle die Home-Assistant-Personen, die du mit Flatastic-Mitbewohnern verknüpfen möchtest. Der Mitbewohner-Sensor zeigt dann `person_entity` und `home`, und `completed_by` akzeptiert die verknüpfte Person.\n\n{roster}"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "chore": {
+        "state": {
+          "overdue": "Überfällig",
+          "upcoming": "Anstehend",
+          "if_needed": "Bei Bedarf",
+          "unscheduled": "Ohne Termin"
+        }
+      },
+      "points": { "name": "{flatmate} Punkte" },
+      "balance": { "name": "{flatmate} Saldo" },
+      "settlement": { "name": "Abrechnung" }
+    },
+    "todo": {
+      "shopping_list": { "name": "Einkaufsliste" },
+      "flatmate_chores": { "name": "Aufgaben {flatmate}" }
+    },
+    "event": {
+      "chore_completed": {
+        "name": "Aufgabe erledigt",
+        "state_attributes": {
+          "event_type": { "state": { "completed": "Erledigt" } }
+        }
+      }
+    },
+    "calendar": {
+      "chore_schedule": { "name": "Putzplan" }
+    },
+    "notify": {
+      "wg_board": { "name": "WG-Pinnwand" }
+    }
+  },
+  "services": {
+    "complete_chore": {
+      "name": "Aufgabe erledigen",
+      "description": "Markiert eine Aufgabe in Flatastic als erledigt und fordert die Gutschrift für den gewählten Mitbewohner an.",
+      "fields": {
+        "entity_id": { "name": "Aufgaben", "description": "Wähle die Aufgabensensoren aus." },
+        "completed_by": {
+          "name": "Erledigt von",
+          "description": "Wer es gemacht hat: Vorname, Flatastic-Benutzer-ID, Mitbewohner-Sensor oder zugeordnete Person. Standard: der Mitbewohner, dem die Aufgabe zugewiesen ist."
+        },
+        "chore_id": {
+          "name": "Aufgaben-ID",
+          "description": "Flatastic-ID, die genau einem registrierten Aufgabensensor entspricht."
+        }
+      }
+    },
+    "remind_chore": {
+      "name": "Erinnern",
+      "description": "Sendet die Flatastic-eigene Erinnerung an den Mitbewohner, dem die Aufgabe zugewiesen ist.",
+      "fields": {
+        "entity_id": { "name": "Aufgaben", "description": "Wähle die Aufgabensensoren aus." },
+        "chore_id": {
+          "name": "Aufgaben-ID",
+          "description": "Flatastic-ID, die genau einem registrierten Aufgabensensor entspricht."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": { "message": "Keine Flatastic-WG geladen." },
+    "not_a_chore": { "message": "{entity_id} ist keine Flatastic-Aufgabe." },
+    "chore_not_found": { "message": "Aufgabe {chore} nicht gefunden." },
+    "unknown_flatmate": { "message": "Unbekannter Mitbewohner: {flatmate}." },
+    "ambiguous_flatmate": { "message": "{flatmate} passt zu mehreren Mitbewohnern. Verwende eine Flatastic-Benutzer-ID oder einen Mitbewohner-Sensor." },
+    "ambiguous_chore": { "message": "Aufgabe {chore} passt zu mehreren WGs. Verwende den Aufgabensensor." },
+    "chore_target_required": { "message": "Wähle einen Aufgabensensor aus oder gib eine Aufgaben-ID an." },
+    "flat_unavailable": { "message": "Flatastic konnte die aktuelle WG nicht bestätigen. Warte auf eine erfolgreiche Aktualisierung, bevor du die Aktion auslöst." },
+    "chore_changed": { "message": "Die Aufgabe hat sich in Flatastic geändert. Prüfe die aktuelle Zuweisung und den Status, bevor du es erneut versuchst." },
+    "completion_already_attempted": { "message": "Für diesen Aufgabenstatus wurde das Erledigen bereits ausgelöst. Prüfe Flatastic, bevor du es erneut versuchst." },
+    "complete_failed": { "message": "Aufgabe konnte nicht erledigt werden: {error}" },
+    "remind_failed": { "message": "Erinnerung konnte nicht gesendet werden: {error}" },
+    "remind_cooldown": { "message": "An {chore} wurde gerade erst erinnert. Wieder möglich in {minutes} Min." },
+    "shout_failed": { "message": "Konnte nicht an die WG-Pinnwand schreiben: {error}" },
+    "shopping_failed": { "message": "Einkaufsliste konnte nicht geändert werden: {error}" },
+    "item_gone": { "message": "Dieser Eintrag existiert nicht mehr." },
+    "item_not_editable": { "message": "Flatastic-Einträge können in Home Assistant nicht umbenannt oder geändert werden, nur abgehakt oder gelöscht." }
+  },
+  "issues": {
+    "client_rejected": {
+      "title": "Flatastic lehnt den Client ab",
+      "description": "Flatastic hat Anfragen für {title} wegen der Client-Version ({version}) abgelehnt. Vermutlich wurde die Web-App aktualisiert. Kopiere den aktuellen Header `x-client-version` aus den Netzwerkanfragen der Web-App in die Integrationsoptionen oder aktualisiere diese Integration."
+    }
+  }
+}

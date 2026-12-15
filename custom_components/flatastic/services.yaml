@@ -1,0 +1,38 @@
+complete_chore:
+  fields:
+    entity_id:
+      selector:
+        entity:
+          multiple: true
+          filter:
+            integration: flatastic
+            domain: sensor
+            device_class: enum
+    completed_by:
+      required: false
+      example: "Sam"
+      selector:
+        text:
+    chore_id:
+      required: false
+      advanced: true
+      example: "123456"
+      selector:
+        text:
+
+remind_chore:
+  fields:
+    entity_id:
+      selector:
+        entity:
+          multiple: true
+          filter:
+            integration: flatastic
+            domain: sensor
+            device_class: enum
+    chore_id:
+      required: false
+      advanced: true
+      example: "123456"
+      selector:
+        text:

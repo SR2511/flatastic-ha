@@ -1,0 +1,14 @@
+{
+  "domain": "flatastic",
+  "name": "Flatastic",
+  "codeowners": ["@SR2511"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/SR2511/flatastic-ha",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/SR2511/flatastic-ha/issues",
+  "loggers": ["custom_components.flatastic"],
+  "requirements": [],
+  "version": "1.0.0"
+}
